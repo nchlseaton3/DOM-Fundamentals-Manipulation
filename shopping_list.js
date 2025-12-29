@@ -76,6 +76,14 @@ list.addEventListener("click", (event) => {
     renderList();
 });
 
+// Clear Completed Items
+
+clearCompletedBtn.addEventListener("click", () => {
+    items = items.filter(item => !item.completed);
+    saveItems();
+    renderList();
+});
+
 
 // Initial Render
 
