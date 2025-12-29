@@ -14,6 +14,35 @@ const remainingCount = document.getElementById("remaining-count");
 
 let items = JSON.parse(localStorage.getItem("items")) || [];
 
+// Helper Functions
+
+function updateStats() {
+    totalCount.textContent = items.length;
+    completedCount.textContent = items.filter(i => i.completed).length;
+    remainingCount.textContent = items.filter(i => !i.completed).length;
+}
+
+function renderList() {
+    list.innerHTML = "";
+
+    items.forEach((item, index) => {
+        const li = document.createElement("li");
+        if (item.completed) li.classList.add("completed");
+
+        li.innerHTML = `
+            <span>${item.name}</span>
+            <div class="item-buttons">
+                <button data-action="toggle" data-index="${index}">✓</button>
+                <button data-action="delete" data-index="${index}">✕</button>
+            </div>
+        `;
+
+        list.appendChild(li);
+    });
+
+    updateStats();
+}
+
 // Add Item
 
 addBtn.addEventListener("click", () => {
@@ -26,3 +55,8 @@ addBtn.addEventListener("click", () => {
     saveItems();
     renderList();
 });
+
+
+// Initial Render
+
+renderList();
