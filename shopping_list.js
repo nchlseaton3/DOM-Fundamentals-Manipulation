@@ -56,6 +56,26 @@ addBtn.addEventListener("click", () => {
     renderList();
 });
 
+// Event Delegation for List
+
+list.addEventListener("click", (event) => {
+    const action = event.target.dataset.action;
+    const index = event.target.dataset.index;
+
+    if (!action) return;
+
+    if (action === "toggle") {
+        items[index].completed = !items[index].completed;
+    }
+
+    if (action === "delete") {
+        items.splice(index, 1);
+    }
+
+    saveItems();
+    renderList();
+});
+
 
 // Initial Render
 
