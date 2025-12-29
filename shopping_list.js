@@ -13,3 +13,16 @@ const remainingCount = document.getElementById("remaining-count");
 // State (BONUS object pattern)
 
 let items = JSON.parse(localStorage.getItem("items")) || [];
+
+// Add Item
+
+addBtn.addEventListener("click", () => {
+    const value = input.value.trim();
+    if (value === "") return;
+
+    items.push({ name: value, completed: false });
+    input.value = "";
+
+    saveItems();
+    renderList();
+});
